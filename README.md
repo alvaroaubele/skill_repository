@@ -1,33 +1,36 @@
 # Antigravity Skills Repository (Google Ecosystem · Cloud-First)
 
-Canonical GitHub repository for reusable **Google Antigravity** Agent Skills, mirrored with the Google Drive `Skills/` folder for cloud-first workflows across the Google Ecosystem.
+Canonical GitHub repository for reusable **Google Antigravity** Agent Skills, synchronized with the Google Drive `Skills/` folder under a clean **3-zone architecture** that separates pure production skills from backups and historical logs.
 
-## How Antigravity Loads Skills from This Repo
+## 3-Zone Folder Architecture
 
-Following the [Open Agent Skills standard](https://antigravity.google/docs/skills/), every skill lives in its own folder under `.agents/skills/<skill-name>/`:
+| Zone | GitHub Path | Google Drive Path | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Pure Skills** | `.agents/skills/<name>/` | `Skills/active/<name>/` | Production-ready skills only. Auto-discovered by Antigravity Remote Agents from GitHub and clean for direct lookup in Drive. |
+| **Backups & Legacy** | `_archive/<YYYY-MM-DD>_<slug>/` | `Skills/_archive/<YYYY-MM-DD>_<slug>/` | Original drafts, deprecated skills, and point-in-time backups. Isolated so Antigravity never loads stale skills. |
+| **Historical Records** | `_history/` | `Skills/_history/` | `CHANGELOG.md`, forensic audits, migration notes, and decision records over time. |
 
 ```text
-.agents/
-└── skills/
-    └── autoprompt/
-        ├── SKILL.md
-        └── references/
-            ├── google-models.md
-            └── antigravity-surfaces.md
+alvaroaubele/skill_repository/           Google Drive: Skills/
+├── .agents/skills/                      ├── active/
+│   └── autoprompt/                      │   └── autoprompt/
+│       ├── SKILL.md                     │       ├── SKILL.md
+│       └── references/                  │       └── references/
+├── _archive/                            ├── _archive/
+│   └── 2026-12-08_claude-original-*/    │   └── 2026-12-08_claude-original-*/
+└── _history/                            └── _history/
+    ├── CHANGELOG.md                         ├── CHANGELOG.md
+    └── 2026-12-08_autoprompt-audit.md       └── 2026-12-08_autoprompt-audit.md
 ```
 
-- **Attached GitHub Projects (Cloud Remote Agents):** attach `alvaroaubele/skill_repository` to any Antigravity project and all skills under `.agents/skills/` load automatically.
-- **Google Workspace / Drive-Only Projects:** mirror each skill folder inside the shared Google Drive `Skills/` folder (`Skills/<skill-name>/`).
-- **Personal Account-Wide Skills:** upload any skill directory from `.agents/skills/<skill-name>/` under **Customizations > Skills** in Antigravity so it is available in every conversation without attaching this repo.
-
-## Available Skills
+## Available Pure Skills
 
 | Skill | Command | Purpose |
 | :--- | :--- | :--- |
-| [`autoprompt`](.agents/skills/autoprompt/SKILL.md) | `/autoprompt` | Cleans and structures raw voice-dictated / stream-of-consciousness prompts for **Gemini 4 Neon** (and all Google models), then immediately executes them. Supports prompt-only architect mode on request. |
+| [`autoprompt`](.agents/skills/autoprompt/SKILL.md) | `/autoprompt` | Cleans and compiles raw voice-dictated / stream-of-consciousness input internally for **Gemini 4 Neon** (and all Google models), then executes silently and delivers a synthesized result. Supports prompt-only architect mode on request. |
 
 ## Authoring Standards
 
-1. **Google Ecosystem & Cloud-First:** design for Gemini 4 (`Neon`, `Carbon`, `Hydrogen`, `Orchestrator`), Google Antigravity Remote Agents, and Google Workspace plugins (`gdrive`, `gdocs`, `gsheets`, `gslides`, `gcalendar`, `gmail`, `github`).
-2. **Progressive Disclosure:** keep `SKILL.md` concise (< 500 lines / < 16 KB, well below Antigravity's 24 KB truncation limit) with a crisp YAML `description` to stay lean inside the 20,000-token customization budget. Put long tables and model/API specs in `references/`.
-3. **Zero Stale Placeholders:** no `[verify]` markers, no non-Google model promotions, and no deprecated Gemini API parameters (`temperature`, `top_p`, `top_k`, `thinking_budget`).
+1. **Google Ecosystem & Cloud-First:** native to Gemini 4 (`Neon`, `Carbon`, `Hydrogen`, `Orchestrator`), Antigravity Remote Agents, and Google Workspace CLIs.
+2. **Progressive Disclosure:** keep `SKILL.md` under 16 KB (< 500 lines) with a concise YAML `description`; place detailed specs in `references/`.
+3. **Clean Separation:** never mix backups or logs into `.agents/skills/` or `Skills/active/`. Log material changes in `_history/CHANGELOG.md`.

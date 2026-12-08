@@ -80,4 +80,4 @@ Workers start fresh without parent conversation history. Always provide:
 
 - **Permission precedence:** `Deny > Ask > Allow` over file, command, URL, and MCP actions.
 - **Lifecycle hooks:** `.agents/hooks.json` (`PreToolUse`, `PostToolUse`) enforce deterministic guardrails (e.g., blocking `rm -rf`, `--no-verify`, or `.git/` writes) outside prompt instructions.
-- **Cloud-first sync pattern:** store canonical skills in GitHub (`.agents/skills/<name>/`) for automatic Antigravity repo discovery, and mirror folders in Google Drive (`Skills/<name>/`) for Google Workspace-only projects.
+- **Cloud-first sync pattern:** store pure production skills in GitHub (`.agents/skills/<name>/`) for automatic Antigravity discovery, and mirror them into Google Drive under `Skills/active/<name>/`. Keep backups/deprecated originals in `_archive/` and changelogs/audits in `_history/` on both sides so active skills stay clean.
